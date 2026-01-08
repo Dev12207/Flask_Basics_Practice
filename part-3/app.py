@@ -14,23 +14,28 @@ app = Flask(__name__)
 
 @app.route('/')
 def home():
-    student_name = "Alex"
+    student_name = "Devang"
     return render_template('index.html', name=student_name)  # Pass variable to template as {{ name }}
 
 
 @app.route('/profile')
 def profile():
     user_data = {
-        'name': 'Sarah',
-        'age': 22,
-        'course': 'Web Development',
-        'is_enrolled': True
+        'name': 'Alex',
+        'age': 21,
+        'course': ' Software Testing',
+        'is_enrolled': True,
+        'email':'alex@gmail.com',
+        'city':'New York'
     }
     return render_template('profile.html',  # Pass multiple variables to template
                            name=user_data['name'],
                            age=user_data['age'],
+                           email=user_data['email'],
+                           city=user_data['city'],
                            course=user_data['course'],
-                           is_enrolled=user_data['is_enrolled'])
+                           is_enrolled=user_data['is_enrolled'],                           
+                           )
 
 
 @app.route('/skills')
@@ -47,6 +52,17 @@ def projects():
         {'name': 'Weather App', 'status': 'Planned', 'tech': 'JavaScript'},
     ]
     return render_template('projects.html', projects=project_list)
+
+@app.route('/grades')
+def grades():
+    user_grades={
+        'Mathematics': 'A',
+        'Science': 'B+',
+        'History': 'A-',
+        'Web Development': 'A',
+        'Software Testing': 'B'
+    }
+    return render_template('grades.html',grades=user_grades)
 
 
 if __name__ == '__main__':

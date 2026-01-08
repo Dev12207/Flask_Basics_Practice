@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Blog | {{ info.name }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>My Blog</h2>
+    <p>Thoughts on my development journey and learning Flask.</p>
+</div>
+
+{% for post in posts %}
+<div class="card" style="margin-top: 20px;">
+    <h3 style="color: #2d3748;">{{ post.title }}</h3>
+    <small style="color: #a0aec0;">Posted on: {{ post.date }}</small>
+    <hr style="margin: 10px 0; border: 0; border-top: 1px solid #edf2f7;">
+    <p>{{ post.content }}</p>
+</div>
+{% endfor %}
+
+<div class="info-box" style="margin-top: 20px;">
+    <strong>Note:</strong> These posts are being pulled dynamically from the Python BLOG_POSTS list!
+</div>
+{% endblock %}

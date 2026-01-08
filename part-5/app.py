@@ -18,12 +18,12 @@ app = Flask(__name__)
 # =============================================================================
 
 PERSONAL_INFO = {
-    'name': 'Your Name',
+    'name': 'Devang Patil',
     'title': 'Web Developer',
     'bio': 'A passionate developer learning Flask and web development.',
-    'email': 'your.email@example.com',
-    'github': 'https://github.com/yourusername',
-    'linkedin': 'https://linkedin.com/in/yourusername',
+    'email': 'devangpatil455@gmail.com',
+    'github': 'https://github.com/dev12207',
+    'linkedin': 'https://www.linkedin.com/in/devang-patil-aaa7a131a?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BQyFrxwlDT26uGGFHqUPjXA%3D%3D',
 }
 
 SKILLS = [
@@ -38,6 +38,21 @@ PROJECTS = [
     {'id': 1, 'name': 'Personal Website', 'description': 'A Flask-powered personal portfolio website.', 'tech': ['Python', 'Flask', 'HTML', 'CSS'], 'status': 'Completed'},
     {'id': 2, 'name': 'Todo App', 'description': 'A simple task management application.', 'tech': ['Python', 'Flask', 'SQLite'], 'status': 'In Progress'},
     {'id': 3, 'name': 'Weather Dashboard', 'description': 'Display weather data from an API.', 'tech': ['Python', 'Flask', 'API'], 'status': 'Planned'},
+    {'id': 4, 'name': 'Employee Directory', 'description': 'A platform used to manage employees details of an organisation.', 'tech': ['HTML', 'PHP', 'MySql'], 'status': 'Completed'},
+]
+BLOG_POSTS = [
+    {
+        'id': 1, 
+        'title': 'Starting my Flask Journey', 
+        'date': '2026-01-06', 
+        'content': 'Today I learned how to create dynamic routes and pass data to templates.'
+    },
+    {
+        'id': 2, 
+        'title': 'Mastering Jinja2', 
+        'date': '2026-01-08', 
+        'content': 'Using for loops and if statements makes HTML much more powerful!'
+    }
 ]
 
 
@@ -73,6 +88,26 @@ def project_detail(project_id):
 @app.route('/contact')
 def contact():
     return render_template('contact.html', info=PERSONAL_INFO)
+
+
+@app.route('/blog')
+def blog():
+    return render_template('blog.html', info=PERSONAL_INFO, posts=BLOG_POSTS)
+
+
+@app.route('/skill/<skill_name>')
+def skill_detail(skill_name):
+    filtered_projects = [
+        p for p in PROJECTS 
+        if skill_name.lower() in [t.lower() for t in p['tech']]
+    ]
+    
+    return render_template(
+        'skill_detail.html', 
+        info=PERSONAL_INFO, 
+        skill_name=skill_name, 
+        projects=filtered_projects
+    )
 
 
 if __name__ == '__main__':

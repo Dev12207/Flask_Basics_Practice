@@ -53,6 +53,7 @@
         <nav>
             <a href="/">Home</a>
             <a href="/about">About</a>
+            <a href="/contact">Contact</a>
         </nav>
 
         <h1>About This Project</h1>
@@ -65,7 +66,7 @@
         <pre>
 @app.route('/about')
 def about():
-    return render_template('about.html')
+    return render_template('about.html')  # Renders templates/about.html
         </pre>
 
         <h2>How Templates Work</h2>

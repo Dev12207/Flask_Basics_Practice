@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>My Tasks</h1>
+    {% for task in tasks %}
+        <div class="task-card">
+            <h3>{{ task.title|upper }}</h3>
+            <p>Priority: {{ task.priority }}</p>
+            <p>Status: <span class="{{ task.status }}">{{ task.status }}</span></p>
+            <a href="{{ url_for('task_detail', id=task.id) }}">View Details</a>
+        </div>
+    {% endfor %}
+{% endblock %}

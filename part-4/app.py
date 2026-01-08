@@ -54,6 +54,15 @@ def show_links():
         'post_2': url_for('show_post', post_id=2),
     }
     return render_template('links.html', links=links)
+@app.route('/product/<int:product_id>')
+def show_product(product_id):
+    products={
+        101:{'name':'Wireless Mouse','Price':25.99},
+        102:{'name':'Mechanical keyboard','Price':89.50},
+        103:{'name':'Monitor Stand','Price':45.00}
+    }
+    product=products.get(product_id)
+    return render_template('product.html',product=product,product_id=product_id)
 
 
 if __name__ == '__main__':

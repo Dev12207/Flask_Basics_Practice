@@ -55,9 +55,11 @@
                     Previous Project
                 </a>
             {% endif %}
+            {% if project_id < 4 %}
             <a href="{{ url_for('project_detail', project_id=project_id + 1) }}" class="btn btn-secondary">
                 Next Project
             </a>
+            {% endif %}
         </div>
     </div>
 
